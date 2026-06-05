@@ -13,11 +13,12 @@ CFLAGS = -W -Wall -Wextra -Werror -Iinclude
 
 SRC	=	lib/my_put_nbr.c \
 		lib/my_strlen.c \
+		lib/my_puterr.c \
 		src/main.c \
+		src/write_all.c \
 		lib/my_putchar.c \
 		lib/my_putstr.c	\
 		src/string_utils.c \
-		src/output_utils.c \
 		src/errno_messages.c \
 		src/error_report.c \
 		src/header.c \

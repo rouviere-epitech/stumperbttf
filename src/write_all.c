@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2026
-** HEAD
+** Head
 ** File description:
 ** Low level output helpers based on write.
 */
@@ -14,9 +14,9 @@ int write_all(int fd, char const *buffer, size_t size)
 
     while (written < size) {
         status = write(fd, buffer + written, size - written);
-        if (status <= 0)
-            return -1;
+        if (status == WRITE_ERROR)
+            return ERROR;
         written += (size_t)status;
     }
-    return 0;
+    return SUCCESS;
 }

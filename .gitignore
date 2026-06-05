@@ -2,4 +2,4 @@
 head
 *.txt
 *.c~
-
+*.pch
