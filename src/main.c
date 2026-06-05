@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2026
-** HEAD
+** Head
 ** File description:
 ** Entry point of the head stumper.
 */
@@ -39,12 +39,12 @@ int main(int argc, char **argv)
     status = parse_options(argc, argv, head_options);
     if (status == -1) {
         free_options(head_options);
-        return 1;
+        return INVALID;
     }
     status = process_inputs(head_options);
     if (status == -1) {
         free_options(head_options);
-        return 1;
+        return INVALID;
     }
     free_options(head_options);
     return status;

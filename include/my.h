@@ -18,13 +18,13 @@
 
     #define SUCCESS 0
     #define STDOUT 1
+    #define STDERR 2
     #define NB_CHAR 1
     #define WRITE_ERROR -1
     #define ERROR 84
+    #define INVALID 1
     #define BUFFER_SIZE 4096
     #define DEFAULT_COUNT 10
-    #define STDOUT_FD 1
-    #define STDERR_FD 2
     #define STDIN_NAME "standard input"
 
 typedef enum head_mode_e {

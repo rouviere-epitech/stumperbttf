@@ -1,6 +1,6 @@
 ##
 ## EPITECH PROJECT, 2026
-## HEAD
+## Head
 ## File description:
 ## Build rules for the head stumper.
 ##
