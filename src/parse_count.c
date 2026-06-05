@@ -14,16 +14,16 @@ int parse_count(char const *str, size_t *count)
     int index = 0;
 
     if (!str || !count || str[0] == '\0')
-        return -1;
+        return ERROR;
     while (str[index] != '\0') {
         if (is_digit(str[index]) == 0)
-            return -1;
+            return ERROR;
         digit = (size_t)(str[index] - '0');
         if (value > (SIZE_MAX - digit) / 10)
-            return -1;
+            return ERROR;
         value = value * 10 + digit;
         index++;
     }
     *count = value;
-    return 0;
+    return SUCCESS;
 }
