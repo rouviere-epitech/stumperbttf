@@ -21,7 +21,7 @@ int report_open_error(char const *name)
         return HEAD_ERROR;
     if (my_puterr("\n") != SUCCESS)
         return HEAD_ERROR;
-    return SUCCESS;
+    return INVALID;
 }
 
 int report_read_error(char const *name)
@@ -38,5 +38,5 @@ int report_read_error(char const *name)
         return HEAD_ERROR;
     if (my_puterr("\n") != SUCCESS)
         return HEAD_ERROR;
-    return SUCCESS;
+    return INVALID;
 }
