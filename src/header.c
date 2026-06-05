@@ -9,11 +9,11 @@
 
 int print_header(char const *name)
 {
-    if (my_putstr("==> ") == -1)
-        return -1;
-    if (my_putstr(name) == -1)
-        return -1;
-    if (my_putstr(" <==\n") == -1)
-        return -1;
-    return 0;
+    if (my_putstr("==> ") == WRITE_ERROR)
+        return HEAD_ERROR;
+    if (my_putstr(name) == WRITE_ERROR)
+        return HEAD_ERROR;
+    if (my_putstr(" <==\n") == WRITE_ERROR)
+        return HEAD_ERROR;
+    return SUCCESS;
 }

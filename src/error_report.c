@@ -12,7 +12,7 @@ int report_open_error(char const *name)
     int error = errno;
 
     if (my_puterr("head: cannot open '") != SUCCESS)
-        return HEAD_EROR;
+        return HEAD_ERROR;
     if (my_puterr(name) != SUCCESS)
         return HEAD_ERROR;
     if (my_puterr("' for reading: ") != SUCCESS)
