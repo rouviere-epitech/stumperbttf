@@ -23,6 +23,7 @@
     #define WRITE_ERROR -1
     #define ERROR 84
     #define INVALID 1
+    #define HEAD_ERROR -1
     #define BUFFER_SIZE 4096
     #define DEFAULT_COUNT 10
     #define STDIN_NAME "standard input"

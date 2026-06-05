@@ -1,6 +1,6 @@
 /*
 ** EPITECH PROJECT, 2026
-** HEAD
+** Head
 ** File description:
 ** Error reporting helpers for file operations.
 */
@@ -12,16 +12,16 @@ int report_open_error(char const *name)
     int error = errno;
 
     if (my_puterr("head: cannot open '") != SUCCESS)
-        return -1;
+        return HEAD_EROR;
     if (my_puterr(name) != SUCCESS)
-        return -1;
+        return HEAD_ERROR;
     if (my_puterr("' for reading: ") != SUCCESS)
-        return -1;
+        return HEAD_ERROR;
     if (my_puterr(get_errno_message(error)) != SUCCESS)
-        return -1;
+        return HEAD_ERROR;
     if (my_puterr("\n") != SUCCESS)
-        return -1;
-    return 0;
+        return HEAD_ERROR;
+    return SUCCESS;
 }
 
 int report_read_error(char const *name)
@@ -29,14 +29,14 @@ int report_read_error(char const *name)
     int error = errno;
 
     if (my_puterr("head: error reading '") != SUCCESS)
-        return -1;
+        return HEAD_ERROR;
     if (my_puterr(name) != SUCCESS)
-        return -1;
+        return HEAD_ERROR;
     if (my_puterr("': ") != SUCCESS)
-        return -1;
+        return HEAD_ERROR;
     if (my_puterr(get_errno_message(error)) != SUCCESS)
-        return -1;
+        return HEAD_ERROR;
     if (my_puterr("\n") != SUCCESS)
-        return -1;
-    return 0;
+        return HEAD_ERROR;
+    return SUCCESS;
 }
