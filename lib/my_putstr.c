@@ -10,6 +10,8 @@
 
 int my_putstr(char const *str)
 {
+    if (!str)
+        return ERROR;
     if (write(STDOUT, str, my_strlen(str)) == WRITE_ERROR)
         return ERROR;
     return SUCCESS;
