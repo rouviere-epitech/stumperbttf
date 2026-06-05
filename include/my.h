@@ -16,12 +16,16 @@
     #include <unistd.h>
     #include <stdlib.h>
 
+    #define SUCCESS 0
+    #define STDOUT 1
+    #define NB_CHAR 1
+    #define WRITE_ERROR -1
+    #define ERROR 84
     #define BUFFER_SIZE 4096
     #define DEFAULT_COUNT 10
     #define STDOUT_FD 1
     #define STDERR_FD 2
     #define STDIN_NAME "standard input"
-    #define ERROR 84
 
 typedef enum head_mode_e {
     HEAD_LINES = 0,
@@ -48,6 +52,8 @@ typedef struct head_options_s {
 } head_options_t;
 
 size_t my_strlen(char const *str);
+int my_putchar(char c);
+int my_putstr(char const *str);
 int is_digit(char c);
 int write_all(int fd, char const *buffer, size_t size);
 int write_char(int fd, char c);
