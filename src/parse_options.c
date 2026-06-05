@@ -11,10 +11,10 @@
 static int set_count_and_mode(head_options_t *options,
     char const *str, enum head_mode_e mode)
 {
-    if (parse_count(str, &options->count) == -1)
-        return -1;
+    if (parse_count(str, &options->count) != SUCCESS)
+        return HEAD_ERROR;
     options->mode = mode;
-    return 0;
+    return SUCCESS;
 }
 
 static int parse_count_option(int argc, char **argv,
@@ -27,7 +27,7 @@ static int parse_count_option(int argc, char **argv,
             &arg[2],
             arg[1] == 'c' ? HEAD_BYTES : HEAD_LINES);
     if (*index + 1 >= argc)
-        return -1;
+        return HEAD_ERROR;
     *index += 1;
     return set_count_and_mode(options,
         argv[*index],
@@ -40,7 +40,7 @@ static int parse_long_count_option(int argc, char **argv, int *index,
     char const *arg = argv[*index];
 
     if (*index + 1 >= argc)
-        return -1;
+        return HEAD_ERROR;
     *index += 1;
     return set_count_and_mode(options,
         argv[*index],
@@ -55,11 +55,11 @@ static int parse_long_option(int argc, char **argv, int *index,
 
     if (strings_equal(arg, "--quiet") || strings_equal(arg, "--silent")) {
         options->header_mode = HEAD_HEADER_QUIET;
-        return 0;
+        return SUCCESS;
     }
     if (strings_equal(arg, "--verbose")) {
         options->header_mode = HEAD_HEADER_VERBOSE;
-        return 0;
+        return SUCCESS;
     }
     if (string_starts_with(arg, "--lines="))
         return set_count_and_mode(options, arg + 8, HEAD_LINES);
@@ -67,7 +67,7 @@ static int parse_long_option(int argc, char **argv, int *index,
         return set_count_and_mode(options, arg + 8, HEAD_BYTES);
     if (strings_equal(arg, "--lines") || strings_equal(arg, "--bytes"))
         return parse_long_count_option(argc, argv, index, options);
-    return -1;
+    return HEAD_ERROR;
 }
 
 static int parse_short_option(int argc, char **argv, int *index,
@@ -77,15 +77,15 @@ static int parse_short_option(int argc, char **argv, int *index,
 
     if (strings_equal(arg, "-q") || strings_equal(arg, "-s")) {
         options->header_mode = HEAD_HEADER_QUIET;
-        return 0;
+        return SUCCESS;
     }
     if (strings_equal(arg, "-v")) {
         options->header_mode = HEAD_HEADER_VERBOSE;
-        return 0;
+        return SUCCESS;
     }
     if (arg[1] == 'n' || arg[1] == 'c')
         return parse_count_option(argc, argv, index, options);
-    return -1;
+    return HEAD_ERROR;
 }
 
 static int parse_arg_type(int argc, char **argv, int *index,
@@ -99,14 +99,14 @@ static int parse_arg_type(int argc, char **argv, int *index,
 static int get_status(char const *arg, int *force)
 {
     if (*force == 1)
-        return 2;
+        return FAIL;
     if (strings_equal(arg, "--")) {
         *force = 1;
-        return 1;
+        return INVALID;
     }
     if (arg[0] == '-' && arg[1] != '\0')
-        return 0;
-    return 2;
+        return SUCCESS;
+    return FAIL;
 }
 
 static int parse_all(int argc, char **argv, head_options_t *options,
@@ -122,7 +122,7 @@ static int parse_all(int argc, char **argv, head_options_t *options,
         if (status == 0)
             status = parse_arg_type(argc, argv, &i, options);
         if (status == -1)
-            return -1;
+            return HEAD_ERROR;
         if (status == 2) {
             tmp[f] = argv[i];
             f++;
@@ -139,11 +139,11 @@ int parse_options(int argc, char **argv, head_options_t *options)
     int i = 0;
 
     if (!tmp)
-        return -1;
+        return ERROR;
     fc = parse_all(argc, argv, options, tmp);
     if (fc == -1) {
         free(tmp);
-        return -1;
+        return HEAD_ERROR;
     }
     while (i < fc) {
         argv[argc - fc + i] = tmp[i];
@@ -152,5 +152,5 @@ int parse_options(int argc, char **argv, head_options_t *options)
     options->files = &argv[argc - fc];
     options->file_count = fc;
     free(tmp);
-    return 0;
+    return SUCCESS;
 }

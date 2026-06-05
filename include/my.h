@@ -22,6 +22,7 @@
     #define NB_CHAR 1
     #define WRITE_ERROR -1
     #define ERROR 84
+    #define FAIL 2
     #define INVALID 1
     #define HEAD_ERROR -1
     #define BUFFER_SIZE 4096
