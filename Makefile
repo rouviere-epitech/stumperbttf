@@ -9,7 +9,7 @@
 NAME = head
 
 CC	=	epiclang
-CFLAGS = -W -Wall -Wextra -Werror -Iinclude -g3
+CFLAGS = -W -Wall -Wextra -Werror -Iinclude
 
 SRC	=	src/main.c \
 		src/string_utils.c \
