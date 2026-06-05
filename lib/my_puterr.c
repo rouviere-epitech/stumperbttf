@@ -8,7 +8,7 @@
 #include <unistd.h>
 #include "my.h"
 
-int my_putstr(char const *str)
+int my_puterr(char const *str)
 {
     if (write(STDERR, str, my_strlen(str)) == WRITE_ERROR)
         return ERROR;
