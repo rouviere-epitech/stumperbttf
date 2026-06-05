@@ -27,6 +27,8 @@
     #define BUFFER_SIZE 4096
     #define DEFAULT_COUNT 10
     #define STDIN_NAME "standard input"
+    #define NB_MIN '0'
+    #define NB_MAX '9'
 
 typedef enum head_mode_e {
     HEAD_LINES = 0,
@@ -53,6 +55,7 @@ typedef struct head_options_s {
 } head_options_t;
 
 int my_puterr(char const *str);
+int is_digit(char c);
 int my_put_nbr(int nb);
 size_t my_strlen(char const *str);
 int my_putchar(char c);

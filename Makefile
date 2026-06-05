@@ -14,6 +14,7 @@ CFLAGS = -W -Wall -Wextra -Werror -Iinclude
 SRC	=	lib/my_put_nbr.c \
 		lib/my_strlen.c \
 		lib/my_puterr.c \
+		lib/is_digit.c \
 		src/main.c \
 		src/write_all.c \
 		lib/my_putchar.c \
