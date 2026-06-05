@@ -1,0 +1,42 @@
+##
+## EPITECH PROJECT, 2026
+## HEAD
+## File description:
+## Build rules for the head stumper.
+##
+
+
+NAME = head
+
+CC	=	epiclang
+CFLAGS = -W -Wall -Wextra -Werror -Iinclude -g3
+
+SRC	=	src/main.c \
+		src/string_utils.c \
+		src/output_utils.c \
+		src/errno_messages.c \
+		src/error_report.c \
+		src/header.c \
+		src/parse_count.c \
+		src/parse_options.c \
+		src/process.c
+
+OBJ =	$(SRC:.c=.o)
+
+all:	$(NAME)
+
+$(NAME):	$(OBJ)
+	$(CC) -o $@ $(OBJ)
+
+clean:
+	$(RM) $(OBJ)
+
+fclean:	clean
+	$(RM) $(NAME)
+
+re:	fclean all
+
+%.o:	%.c
+	$(CC) -c $(CFLAGS) $< -o $@
+
+.PHONY: all clean fclean re
