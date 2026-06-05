@@ -11,7 +11,9 @@ NAME = head
 CC	=	epiclang
 CFLAGS = -W -Wall -Wextra -Werror -Iinclude
 
-SRC	=	src/main.c \
+SRC	=	lib/my_put_nbr.c \
+		lib/my_strlen.c \
+		src/main.c \
 		lib/my_putchar.c \
 		lib/my_putstr.c	\
 		src/string_utils.c \
